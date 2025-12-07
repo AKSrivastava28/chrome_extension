@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI Resume Match Score + ATS Fixer",
+  "version": "1.0",
+  "description": "Analyze job descriptions and compare them with your resume to calculate match score and ATS suggestions.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+"content_scripts": [
+  {
+    "matches": [
+      "https://*.linkedin.com/*",
+      "https://*.indeed.com/*",
+      "https://*.naukri.com/*"
+    ],
+    "js": ["src/content/content.js"],
+    "run_at": "document_end"
+  }
+],
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  }
+}
